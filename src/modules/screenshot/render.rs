@@ -317,11 +317,17 @@ pub fn text_preview_bounds(cr: &Context, position: (i32, i32), runs: &[TextRun])
 pub fn draw_blur(surface: &ImageSurface, cr: &Context, rect: &Rect) {
     let (x, y, w, h) = rect.as_f64();
 
-    let blurred_region =
-        match crate::common::cairo_blur::blur_image_surface(surface, x, y, rect.w, rect.h, 10) {
-            Ok(s) => s,
-            Err(_) => return,
-        };
+    let blurred_region = match crate::common::cairo_blur::blur_image_surface(
+        surface,
+        x,
+        y,
+        rect.w,
+        rect.h,
+        crate::common::cairo_blur::MAX_BLUR_RADIUS,
+    ) {
+        Ok(s) => s,
+        Err(_) => return,
+    };
 
     cr.save().expect("Failed to save state");
     cr.rectangle(x, y, w, h);
